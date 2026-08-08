@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/cinemind/__init__.py
+src/cinemind/__main__.py
+src/cinemind/config.py
+src/cinemind.egg-info/PKG-INFO
+src/cinemind.egg-info/SOURCES.txt
+src/cinemind.egg-info/dependency_links.txt
+src/cinemind.egg-info/top_level.txt

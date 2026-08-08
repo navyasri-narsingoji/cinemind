@@ -15,6 +15,7 @@ def load_config() -> Config:
 
     with config_path.open("rb") as file:
         data = tomllib.load(file)
+    # reads toml file and coverts into dictionary
 
     return Config(
         app_name=data["app_name"],
