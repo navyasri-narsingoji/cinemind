@@ -32,9 +32,5 @@ def write_movies(
                 title = f"{movie.title} ({movie.year})"
 
             writer.writerow(
-                [
-                    movie.movie_id,
-                    title,
-                    "|".join(movie.genres),
-                ]
+                [movie.movie_id, title, "|".join(genre.value for genre in movie.genres)]
             )

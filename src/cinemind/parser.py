@@ -1,6 +1,8 @@
 import re
 from datetime import UTC, datetime
 
+from cinemind.models import Genre
+
 
 def extract_year(title: str) -> int | None:
     match = re.search(r"\((\d{4})\)$", title)
@@ -15,11 +17,8 @@ def clean_title(title: str) -> str:
     return re.sub(r"\s*\(\d{4}\)$", "", title)
 
 
-def parse_genres(genres: str) -> list[str]:
-    if not genres:
-        return []
-
-    return genres.split("|")
+def parse_genres(genres: str) -> tuple[Genre, ...]:
+    return tuple(Genre(genre) for genre in genres.split("|"))
 
 
 def parse_timestamp(timestamp: str) -> datetime:
