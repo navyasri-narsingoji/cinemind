@@ -2,6 +2,10 @@ from datetime import UTC, datetime
 
 from cinemind.models import Catalog, Genre, Movie, Rating, Tag, User
 
+# -------------------------
+# Create sample objects
+# -------------------------
+
 movie1 = Movie(
     movie_id=1,
     title="Toy Story",
@@ -12,32 +16,6 @@ movie1 = Movie(
         Genre.COMEDY,
     ),
 )
-
-print(movie1)
-
-rating = Rating(
-    user_id=1,
-    movie_id=1,
-    rating=4.5,
-    timestamp=datetime.now(UTC),
-)
-
-print(rating)
-
-tag = Tag(
-    user_id=1,
-    movie_id=1,
-    tag="Pixar",
-    timestamp=datetime.now(UTC),
-)
-
-print(tag)
-
-user = User(
-    user_id=1,
-)
-print(user)
-
 
 movie2 = Movie(
     movie_id=1,
@@ -60,20 +38,68 @@ movie3 = Movie(
     ),
 )
 
+rating = Rating(
+    user_id=1,
+    movie_id=1,
+    rating=4.5,
+    timestamp=datetime.now(UTC),
+)
 
-print(movie1 == movie2)
-print(movie1 == movie3)
+tag = Tag(
+    user_id=1,
+    movie_id=1,
+    tag="Pixar",
+    timestamp=datetime.now(UTC),
+)
 
+user = User(user_id=1)
+
+
+# -------------------------
+# Test __repr__
+# -------------------------
+
+print("=== __repr__ ===")
+print(movie1)
+print(rating)
+print(tag)
+print(user)
+
+
+# -------------------------
+# Test __eq__
+# -------------------------
+
+print("\n=== Equality ===")
+print(movie1 == movie2)  # True
+print(movie1 == movie3)  # False
+
+
+# -------------------------
+# Test __hash__
+# -------------------------
+
+print("\n=== Hashing ===")
 movies = {movie1, movie2, movie3}
 
 print(movies)
 print("Number of movies in set:", len(movies))
 
-movies = {movie1}
-print(movies)
 
+# -------------------------
+# Test @property
+# -------------------------
+
+print("\n=== decade property ===")
 print(movie1.decade)
 print(movie3.decade)
+
+
+# -------------------------
+# Test from_csv_row
+# -------------------------
+
+print("\n=== from_csv_row ===")
 
 row = {
     "movieId": "1",
@@ -85,31 +111,36 @@ movie = Movie.from_csv_row(row)
 
 print(movie)
 
-catalog = Catalog(
-    movies=[
+
+# -------------------------
+# Test Catalog
+# -------------------------
+
+catalog = Catalog[Movie](
+    items=[
         movie1,
         movie2,
         movie3,
     ]
 )
-print("Movies in catalog:")
+
+print("\n=== Catalog Tests ===")
+
+print("Length:")
+print(len(catalog))
+
+print("\nIndexing:")
+print(catalog[0])
+print(catalog[1])
+print(catalog[2])
+
+print("\nIteration:")
 for movie in catalog:
     print(movie.title)
 
-print(catalog)
-print(len(catalog))
-
-print(catalog[0].title)
-print(catalog[1].title)
-print(catalog[2].title)
-
-
-print("Checking membership:")
-
+print("\nMembership:")
 print(movie1 in catalog)
 print(movie3 in catalog)
-
-print("-----")
 
 movie4 = Movie(
     movie_id=10,
@@ -120,20 +151,37 @@ movie4 = Movie(
 
 print(movie4 in catalog)
 
-print("------------")
+rating1 = Rating(
+    user_id=1,
+    movie_id=1,
+    rating=4.5,
+    timestamp=datetime.now(UTC),
+)
 
-print("Length of catalog:")
-print(len(catalog))
+rating2 = Rating(
+    user_id=2,
+    movie_id=1,
+    rating=5.0,
+    timestamp=datetime.now(UTC),
+)
 
-print("\nFirst movie:")
-print(catalog[0])
+rating_catalog = Catalog[Rating](
+    items=[
+        rating1,
+        rating2,
+    ]
+)
 
-print("\nMovies in catalog:")
+print(len(rating_catalog))
 
-for movie in catalog:
-    print(movie.title)
+user1 = User(user_id=1)
+user2 = User(user_id=2)
 
-print("\nMembership test:")
+user_catalog = Catalog[User](
+    items=[
+        user1,
+        user2,
+    ]
+)
 
-print(movie1 in catalog)
-print(movie3 in catalog)
+print(len(user_catalog))

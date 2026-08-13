@@ -1,14 +1,32 @@
 from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
 
 
 class Genre(Enum):
     ACTION = "Action"
     ADVENTURE = "Adventure"
     ANIMATION = "Animation"
+    CHILDREN = "Children"
     COMEDY = "Comedy"
+    CRIME = "Crime"
+    DOCUMENTARY = "Documentary"
     DRAMA = "Drama"
+    FANTASY = "Fantasy"
+    FILM_NOIR = "Film-Noir"
+    HORROR = "Horror"
+    IMAX = "IMAX"
+    MUSICAL = "Musical"
+    MYSTERY = "Mystery"
+    ROMANCE = "Romance"
+    SCI_FI = "Sci-Fi"
+    THRILLER = "Thriller"
+    WAR = "War"
+    WESTERN = "Western"
+    NO_GENRES_LISTED = "(no genres listed)"
 
 
 @dataclass(frozen=True)
@@ -65,17 +83,17 @@ class Tag:
 
 
 @dataclass
-class Catalog:
-    movies: list[Movie]
+class Catalog(Generic[T]):
+    items: list[T]
 
     def __len__(self) -> int:
-        return len(self.movies)
+        return len(self.items)
 
     def __iter__(self):
-        return iter(self.movies)
+        return iter(self.items)
 
-    def __getitem__(self, index: int) -> Movie:
-        return self.movies[index]
+    def __getitem__(self, index: int) -> T:
+        return self.items[index]
 
-    def __contains__(self, movie: Movie) -> bool:
-        return movie in self.movies
+    def __contains__(self, item: T) -> bool:
+        return item in self.items

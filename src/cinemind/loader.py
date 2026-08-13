@@ -1,5 +1,6 @@
 import csv
 import logging
+from collections.abc import Iterator
 from pathlib import Path
 
 from cinemind.models import Movie, Rating, Tag
@@ -14,12 +15,10 @@ from cinemind.report import write_malformed_report
 logger = logging.getLogger(__name__)
 
 
-def load_movies(filename: str = "data/movies.csv") -> list[Movie]:
+def iter_movies(path: Path) -> Iterator[Movie]:
     logger.info("Loading movies.csv")
-    movies = []
-    malformed = []
 
-    path = Path(filename)
+    malformed = []
 
     with path.open(newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
@@ -33,7 +32,7 @@ def load_movies(filename: str = "data/movies.csv") -> list[Movie]:
                     genres=parse_genres(row["genres"]),
                 )
 
-                movies.append(movie)
+                yield movie
 
             except ValueError:
                 malformed.append(
@@ -45,19 +44,14 @@ def load_movies(filename: str = "data/movies.csv") -> list[Movie]:
                     }
                 )
 
-    logger.info("Loaded %d movies", len(movies))
     logger.info("Malformed movie rows: %d", len(malformed))
     write_malformed_report(malformed)
-    return movies
 
 
-def load_ratings() -> list[Rating]:
+def iter_ratings(path: Path) -> Iterator[Rating]:
     logger.info("Loading ratings.csv")
 
-    ratings = []
     malformed = []
-
-    path = Path("data") / "ratings.csv"
 
     with path.open(newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
@@ -71,15 +65,12 @@ def load_ratings() -> list[Rating]:
                     timestamp=parse_timestamp(row["timestamp"]),
                 )
 
-                ratings.append(rating)
+                yield rating
 
             except ValueError:
                 malformed.append(row)
 
-    logger.info("Loaded %d ratings", len(ratings))
     logger.info("Malformed rating rows: %d", len(malformed))
-
-    return ratings
 
 
 def load_tags() -> list[Tag]:
@@ -109,3 +100,13 @@ def load_tags() -> list[Tag]:
     logger.info("Loaded %d tags", len(tags))
     logger.info("Malformed tag rows: %d", len(malformed))
     return tags
+
+
+def load_movies(filename: str = "data/movies.csv") -> list[Movie]:
+    """Load all movies into a list."""
+    return list(iter_movies(Path(filename)))
+
+
+def load_ratings(filename: str = "data/ratings.csv") -> list[Rating]:
+    """Load all ratings into a list."""
+    return list(iter_ratings(Path(filename)))
