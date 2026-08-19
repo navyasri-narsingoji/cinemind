@@ -1,0 +1,41 @@
+Validation failed
+Row 2
+Error: userId must be an integer.
+Original row:
+{'userId': 'abc', 'movieId': '10', 'rating': '4.5', 'timestamp': '964982703'}
+----------------------------------------
+Row 2
+Error: userId must be an integer.
+Original row:
+{'userId': 'abc', 'movieId': '10', 'rating': '4.5', 'timestamp': '964982703'}
+----------------------------------------
+Row 2
+Error: userId must be an integer.
+Original row:
+{'userId': 'abc', 'movieId': '10', 'rating': '4.5', 'timestamp': '964982703'}
+----------------------------------------
+Row 2
+Error: userId must be an integer.
+Original row:
+{'userId': 'abc', 'movieId': '10', 'rating': '4.5', 'timestamp': '964982703'}
+----------------------------------------
+Row 2
+Error: userId must be an integer.
+Original row:
+{'userId': 'abc', 'movieId': '10', 'rating': '4.5', 'timestamp': '964982703'}
+----------------------------------------
+Row 2
+Error: userId must be an integer.
+Original row:
+{'userId': 'abc', 'movieId': '10', 'rating': '4.5', 'timestamp': '964982703'}
+----------------------------------------
+Row 2
+Error: userId must be an integer.
+Original row:
+{'userId': 'abc', 'movieId': '10', 'rating': '4.5', 'timestamp': '964982703'}
+----------------------------------------
+Row 2
+Error: userId must be an integer.
+Original row:
+{'userId': 'abc', 'movieId': '10', 'rating': '4.5', 'timestamp': '964982703'}
+----------------------------------------

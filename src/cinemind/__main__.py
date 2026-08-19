@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 
 from cinemind.config import load_config
 from cinemind.loader import load_movies, load_ratings, load_tags
@@ -28,7 +29,8 @@ def main() -> None:
     print(movies == movies_copy)
 
     ratings = load_ratings()
-    tags = load_tags()
+
+    tags = load_tags(Path("data") / "tags.csv")
 
     logger.info("Movies loaded: %d", len(movies))
     logger.info("Ratings loaded: %d", len(ratings))

@@ -1,0 +1,2 @@
+[console_scripts]
+cinemind = cinemind.cli:main

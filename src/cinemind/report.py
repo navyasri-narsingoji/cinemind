@@ -15,3 +15,17 @@ def write_malformed_report(malformed_rows: list[dict]) -> None:
             file.write("Data:\n")
             file.write(f"{row['data']}\n")
             file.write("-" * 40 + "\n")
+
+
+def write_error_report(
+    filename: str,
+    row_number: int,
+    row: dict,
+    error: Exception,
+) -> None:
+    report_path = Path(filename)
+
+    with report_path.open("w", encoding="utf-8") as file:
+        file.write(f"Row {row_number}\n")
+        file.write(f"Error: {error}\n")
+        file.write(f"Data: {row}\n")

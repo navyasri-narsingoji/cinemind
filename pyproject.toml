@@ -9,3 +9,17 @@ line-length = 88
 
 [tool.mypy]
 python_version = "3.14"
+
+
+
+[tool.pytest.ini_options]
+addopts = "--cov=src/cinemind --cov-report=term-missing"
+
+[tool.coverage.report]
+omit = [
+    "src/cinemind/cli.py",
+    "src/cinemind/__main__.py",
+]
+
+[project.scripts]
+cinemind = "cinemind.cli:main"

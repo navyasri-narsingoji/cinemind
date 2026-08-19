@@ -73,14 +73,14 @@ def iter_ratings(path: Path) -> Iterator[Rating]:
     logger.info("Malformed rating rows: %d", len(malformed))
 
 
-def load_tags() -> list[Tag]:
+def load_tags(path: str | Path = "data/tags.csv") -> list[Tag]:
     logger.info("Loading tags.csv")
     tags = []
     malformed = []
 
-    path = Path("data") / "tags.csv"
+    file_path = Path(path)
 
-    with path.open(newline="", encoding="utf-8") as file:
+    with file_path.open(newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
 
         for row in reader:
