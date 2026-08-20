@@ -4,3 +4,6 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .vscode/
+data/ratings.csv
+data/tags.csv
+data/
