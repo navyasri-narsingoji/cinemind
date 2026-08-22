@@ -2,6 +2,8 @@ import tracemalloc
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 
+from cinemind.hashmap import HashMap
+
 from cinemind.loader import iter_movies, iter_ratings
 
 
@@ -14,7 +16,10 @@ def top_10_most_rated_movies(path: Path):
 
 
 def mean_rating_per_genre(movie_path, ratings_path):
-    movie_lookup = {movie.movie_id: movie for movie in iter_movies(movie_path)}
+    movie_lookup = HashMap()
+
+    for movie in iter_movies(movie_path):
+        movie_lookup[movie.movie_id] = movie
 
     genre_stats = defaultdict(lambda: [0.0, 0])
 
